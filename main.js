@@ -199,6 +199,11 @@ store.auth.onAuthStateChange((event,session)=>{
  button.setAttribute('aria-label',button.title)
  button.classList.toggle('signed-in',!!customer)
  if(dialog.open && !customer && $('dialog [name=buyer]'))authenticate(true)
+ // Email confirmation may sign the customer in from another tab.
+ if(dialog.open && customer && $('dialog form[data-confirming]')){
+  if($('dialog form').dataset.confirming==='checkout')openCheckout()
+  else account()
+ }
 })
 function account(){
  show(`<h2>My account</h2><p>${safe(customer.email)}</p><p role="alert"></p><button class="cta" id="logout">Log out</button>`)
@@ -220,6 +225,7 @@ function authenticate(buying,signup=false,email='',notice=''){
  <p role="alert"></p><button class="cta">${signup?'Sign up':'Log in'}</button></form>
  <button class="switch-auth">${signup?'Already have an account? Log in':'New customer? Sign up'}</button>`)
  const form=$('dialog form'),toggle=$('.switch-auth'),submit=form.querySelector('button')
+ if(notice)form.dataset.confirming=buying?'checkout':'account'
  form.elements.email.value=email
  form.elements[email?'password':'email'].focus()
  toggle.onclick=()=>authenticate(buying,!signup,form.elements.email.value)
