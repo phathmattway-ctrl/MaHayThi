@@ -5,11 +5,12 @@ import '@fontsource/cormorant-garamond/latin-600.css'
 import '@fontsource/cormorant-garamond/latin-500-italic.css'
 import '@fontsource/noto-sans-myanmar/myanmar-400.css'
 import './style.css'
-import {createIcons,ArrowLeft,Search,Heart,ShoppingBag,ArrowRight,SlidersHorizontal,ArrowDownUp,X,LayoutGrid,Shirt,Plus,Minus,Trash2,Check} from 'lucide'
+import {createClient} from '@supabase/supabase-js'
+import {createIcons,ArrowLeft,Search,Heart,ShoppingBag,ArrowRight,SlidersHorizontal,ArrowDownUp,X,LayoutGrid,Shirt,Plus,Minus,Trash2,Check,UserRound} from 'lucide'
 import fallback from './catalog.json'
 
 const $=s=>document.querySelector(s)
-const icons=()=>createIcons({icons:{ArrowLeft,Search,Heart,ShoppingBag,ArrowRight,SlidersHorizontal,ArrowDownUp,X,LayoutGrid,Shirt,Plus,Minus,Trash2,Check}})
+const icons=()=>createIcons({icons:{ArrowLeft,Search,Heart,ShoppingBag,ArrowRight,SlidersHorizontal,ArrowDownUp,X,LayoutGrid,Shirt,Plus,Minus,Trash2,Check,UserRound}})
 const icon=name=>'<i data-lucide="'+name+'"></i>'
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const money=n=>n.toLocaleString('en-US')+' Ks'
@@ -186,23 +187,82 @@ document.onclick=e=>{
  $('dialog input').oninput=e=>$('output').textContent=money(+e.target.value)
  }
  if(['reset','apply'].includes(d.do)){max=d.do==='reset'?100000:+$('dialog input').value;dialog.close();render()}
- if(d.do==='checkout'){
+ if(d.do==='checkout')openCheckout()
+ if(d.do==='account')customer?account():authenticate(false)
+}
+const store=createClient('https://pvnjnmuvwlcqiloysjte.supabase.co','sb_publishable_Cmr6Mg8vtv6l0UaPbpL06g_2OErzpqH')
+let customer=null
+store.auth.onAuthStateChange((event,session)=>{
+ customer=session?.user && !session.user.is_anonymous?session.user:null
+ const button=$('[data-do=account]')
+ button.title=customer?'My account':'Log in or sign up'
+ button.setAttribute('aria-label',button.title)
+ button.classList.toggle('signed-in',!!customer)
+ if(dialog.open && !customer && $('dialog [name=buyer]'))authenticate(true)
+})
+function account(){
+ show(`<h2>My account</h2><p>${safe(customer.email)}</p><p role="alert"></p><button class="cta" id="logout">Log out</button>`)
+ const button=$('#logout')
+ button.onclick=async()=>{
+  button.disabled=true
+  const {error}=await store.auth.signOut({scope:'local'})
+  if(!button.isConnected)return
+  if(!error)return dialog.close()
+  $('dialog [role=alert]').textContent='Unable to log out. Please try again.'
+  button.disabled=false
+ }
+}
+function authenticate(buying,signup=false,email='',notice=''){
+ show(`<h2>${signup?'Sign up':'Log in'}</h2>
+ <p lang="my">${notice||(signup?'အကောင့်အသစ် ဖွင့်ရန် အီးမေးလ်နှင့် စကားဝှက် ထည့်ပါ။':buying?'ဝယ်ယူရန် အကောင့်ဝင်ပါ။ အကောင့်မရှိသေးပါက Sign up ကိုနှိပ်ပါ။':'အကောင့်ရှိပြီးသားဆိုရင် အီးမေးလ်နှင့် စကားဝှက်ဖြင့် ဝင်ပါ။')}</p>
+ <form><label>Email<input type="email" name="email" required autocomplete="email"></label>
+ <label>Password<input type="password" name="password" required ${signup?'minlength="8" placeholder="At least 8 characters"':''} autocomplete="${signup?'new':'current'}-password"></label>
+ <p role="alert"></p><button class="cta">${signup?'Sign up':'Log in'}</button></form>
+ <button class="switch-auth">${signup?'Already have an account? Log in':'New customer? Sign up'}</button>`)
+ const form=$('dialog form'),toggle=$('.switch-auth'),submit=form.querySelector('button')
+ form.elements.email.value=email
+ form.elements[email?'password':'email'].focus()
+ toggle.onclick=()=>authenticate(buying,!signup,form.elements.email.value)
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  submit.disabled=toggle.disabled=true
+  const credentials=Object.fromEntries(new FormData(form))
+  const alert=form.querySelector('[role=alert]')
+  alert.textContent=''
+  try{
+   const {data,error}=signup
+    ?await store.auth.signUp({...credentials,options:{emailRedirectTo:location.origin+location.pathname}})
+    :await store.auth.signInWithPassword(credentials)
+   if(!form.isConnected||!dialog.open)return
+   if(error){
+    alert.textContent=error.code==='invalid_credentials'?'အီးမေးလ် သို့မဟုတ် စကားဝှက် မှားနေပါတယ်။':error.message
+    return
+   }
+   if(!data.session)return authenticate(buying,false,credentials.email,'အီးမေးလ်မှ အတည်ပြုလင့်ခ်ကို နှိပ်ပြီး အကောင့်ဝင်ပါ။ အကောင့်ရှိပြီးသားဆိုရင် တိုက်ရိုက်ဝင်နိုင်ပါတယ်။')
+   if(buying)openCheckout()
+   else account()
+  }catch{
+   alert.textContent='Please check your connection and try again.'
+  }finally{
+   submit.disabled=toggle.disabled=false
+  }
+ }
+}
+function openCheckout(){
+ if(!customer)return authenticate(true)
  show(`<h2>Checkout</h2><p>စမ်းသပ်အော်ဒါသာ ဖြစ်ပါတယ်။ နမူနာအချက်အလက်များသာ ထည့်ပါ။</p>
  <form><label>Name<input required name="buyer" maxlength="80"></label><label>Phone<input type="tel" required name="contact" pattern="[+]?[0-9]{7,15}"></label><label>Delivery address<textarea required minlength="5" maxlength="300" name="delivery"></textarea></label><p role="alert"></p><button class="cta">Place demo order · ${money(total())}</button></form>`)
  $('form').onsubmit=checkout
- }
-}
-async function api(path,data){
- const res=await fetch('https://pvnjnmuvwlcqiloysjte.supabase.co/rest/v1/'+path,{headers:{apikey:'sb_publishable_Cmr6Mg8vtv6l0UaPbpL06g_2OErzpqH','Content-Type':'application/json'},method:data?'POST':'GET',body:JSON.stringify(data)})
- if(!res.ok)throw Error(res.status)
- return res.json()
 }
 async function checkout(e){
  e.preventDefault()
  const form=e.target
  form.querySelector('button').disabled=true
  try{
- const id=await api('rpc/place_order',{...Object.fromEntries(new FormData(form)),cart:bag.map(l=>({...l,price:find(l.id).price}))})
+ if(!customer)return authenticate(true)
+ const {data:id,error,status}=await store.rpc('place_order',{...Object.fromEntries(new FormData(form)),cart:bag.map(l=>({...l,price:find(l.id).price}))})
+ if(status===401||status===403)return authenticate(true)
+ if(error)throw error
  bag=[];render();show('<h2>Demo order received</h2><p>Order #'+safe(id)+'</p><button class="cta" data-go="Shop">Continue shopping</button>')
  }catch{
  form.querySelector('[role=alert]').textContent='Unable to confirm your order. Check your details and refresh for current prices.'
@@ -213,7 +273,7 @@ bag=bag.filter(l=>find(l.id)).map(l=>({...l,color:l.color||find(l.id).colors[0]}
 makeFilters()
 render()
 route()
-api('products?select=*&order=id').then(rows=>{
+store.from('products').select('*').order('id').throwOnError().then(({data:rows})=>{
  items=rows.map(p=>({colors:['Original'],...fallback.find(f=>f.id===p.id),...p}))
  makeFilters()
  bag=bag.filter(l=>find(l.id))

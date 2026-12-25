@@ -41,13 +41,46 @@ try{
  assert.match(await p.innerText('dialog'),/84,000/)
  await p.click('[data-sub]')
  await p.click('[data-do=checkout]')
+ assert.equal(await p.locator('[name=buyer]').count(),0)
+ assert.equal(await p.innerText('dialog h2'),'Log in')
+ // Exercise both auth flows without sending email or creating customer records.
+ const user={id:'test',email:'shopper@example.com'}
+ const token='test-session'
+ await p.route('**/auth/v1/**',route=>{
+  const path=new URL(route.request().url()).pathname
+  if(path.endsWith('/signup'))return route.fulfill({json:user})
+  if(path.endsWith('/logout'))return route.fulfill({status:204})
+  if(path.endsWith('/token'))return route.fulfill({json:{user,access_token:token,refresh_token:'test-refresh',expires_in:3600,token_type:'bearer'}})
+  return route.fulfill({json:user})
+ })
+ await p.click('.switch-auth')
+ assert.equal(await p.innerText('dialog h2'),'Sign up')
+ await p.fill('[name=email]',user.email)
+ await p.fill('[name=password]','test-only')
+ await p.click('form button')
+ await p.waitForSelector('input[autocomplete=current-password]')
+ assert.equal(await p.locator('[name=buyer]').count(),0)
+ await p.fill('[name=password]','test-only')
+ await p.click('form button')
  await p.fill('[name=buyer]','UI verification demo')
  await p.fill('[name=contact]','000000000')
  await p.fill('[name=delivery]','Test only')
- if(process.argv.includes('--submit')){
+ let order
+ await p.route('**/rest/v1/rpc/place_order',route=>{
+  order=route.request()
+  return route.fulfill({json:'test-receipt'})
+ })
  await p.click('form button')
  await p.waitForSelector('text=Demo order received')
- console.log(await p.innerText('dialog'))
- }
+ assert.equal(order.headers().authorization,'Bearer '+token)
+ assert.equal(order.postDataJSON().cart[0].color,'Slate')
+ await p.reload()
+ await p.click('[aria-label="My account"]')
+ await p.click('#logout')
+ await p.waitForSelector('[aria-label="Log in or sign up"]')
+ await p.click('[data-size=M]')
+ await p.click('[data-do=add]')
+ await p.click('[data-do=checkout]')
+ assert.equal(await p.innerText('dialog h2'),'Log in')
  console.log('Checks passed')
 }finally{await browser.close()}

@@ -68,6 +68,10 @@ dialog .cta,dialog input,textarea{width:100%}
 .line svg{width:17px}
 form label{display:block;margin-bottom:16px}
 form input,textarea{border:1px solid var(--line);border-radius:8px;padding:8px}
+.switch-auth{margin:18px auto 0;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+[role=alert]{color:#933d31}
+dialog p{overflow-wrap:anywhere}
+.actions .signed-in:after{content:"";position:absolute;right:-3px;top:0;background:var(--green);border-radius:50%;width:8px;height:8px}
 @media(max-width:1050px){
 .wrap{width:93%}.actions{gap:16px}.brand{font-size:30px}#cats button{padding:0 15px}#grid{gap:25px 14px}.hero{background-position:38% center}.product strong{font-size:15px}
 }
@@ -85,6 +89,13 @@ h2{font-size:28px}.outline{position:relative;width:36px;height:36px;padding:0;ju
 #grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}.photo{border-radius:12px;aspect-ratio:1/1.24}.circle,.photo small{top:7px;right:7px;width:29px;height:29px}.circle svg{width:16px}.photo small{left:7px;font-size:8px;width:40px;height:20px}.product strong{font-size:14px;margin:10px 0 6px}.plus{bottom:-4px;width:26px;height:26px}.product{font-size:13px}
 }
 @media(max-width:375px){.brand{font-size:23px}.actions{gap:9px}h2{font-size:24px}}
+@media(max-width:350px){
+ .actions label:after{display:none}
+ .actions input{width:25px}
+ .actions:has(input:focus){flex:1}
+ .bar:has(input:focus) .brand{display:none}
+ .actions label:focus-within,.actions input:focus{flex:1}
+}
 [hidden]{display:none!important}
 #details{min-height:calc(100svh - 85px);max-width:1160px}
 .back{margin:26px 0;color:var(--green);font-size:14px}
