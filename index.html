@@ -2,14 +2,29 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MaHayThi — Everyday Clothing</title><link rel="icon" href="/leaf.svg"></head>
 <body><header><div class="wrap bar">
-<a class="brand" href="./"><img src="/leaf.svg" alt="">MaHayThi</a>
-<nav><button data-go="Home" class="on">Home</button><button data-go="Shop">Shop</button><button data-go="Women">Women</button><button data-go="Men">Men</button><button data-go="New Arrivals">New Arrivals</button></nav>
-<div class="actions"><label><i data-lucide="search"></i><input type="search" aria-label="Search products" placeholder="Search products..."></label>
+<a class="brand" href="./">MaHayThi</a>
+<nav><button data-go="Home" class="on">Home</button><button data-go="Shop">Shop</button><button data-go="Women">Women</button><button data-go="Men">Men</button><button data-go="New Arrivals">New Arrivals</button><button data-go="About">About</button></nav>
+<div class="actions"><button data-do="search" aria-label="Search"><i data-lucide="search"></i></button><label hidden><input type="search" aria-label="Search products" placeholder="Search products..."></label>
 <button data-go="Wishlist" aria-label="Wishlist"><i data-lucide="heart"></i></button>
 <button data-do="bag" aria-label="Shopping bag"><i data-lucide="shopping-bag"></i><b id="count">0</b></button></div></div></header>
-<main class="wrap"><section class="hero"><small>New Collection</small><h1>Everyday<br><em>Essentials</em></h1>
-<button class="cta" data-go="Shop">Shop Now <i data-lucide="arrow-right"></i></button></section>
-<section id="shop"><div class="row"><h2 id="title">Shop by Category</h2><button class="outline" data-do="filter"><i data-lucide="sliders-horizontal"></i><span id="filter">Filters</span></button>
+<main><div id="landing">
+<section class="campaign"><small>Modern Essentials</small>
+<h1>Timeless<br>Streetwear<br>Collection</h1>
+<p>Elevated basics, refined fits,<br>made for everyday life.</p>
+<div class="links"><button class="solid" data-go="Shop">Shop Collection <i data-lucide="arrow-right"></i></button><button data-do="looks">Explore Looks</button></div>
+</section>
+<div class="tiles"><button data-tile="Outerwear" style="background-image:linear-gradient(transparent 40%,#0009),url(/edit0.webp)">Outerwear<i data-lucide="arrow-right"></i></button><button data-tile="Knitwear" style="background-image:linear-gradient(transparent 40%,#0009),url(/edit1.webp)">Knitwear<i data-lucide="arrow-right"></i></button><button data-tile="Tops" style="background-image:linear-gradient(transparent 40%,#0009),url(/edit2.webp)">Tops<i data-lucide="arrow-right"></i></button><button data-tile="Bottoms" style="background-image:linear-gradient(transparent 40%,#0009),url(/edit3.webp)">Bottoms<i data-lucide="arrow-right"></i></button></div>
+<section id="looks"><small>New Arrivals</small><h2>Fresh Styles, Just In</h2>
+<p>Discover the latest pieces designed for a modern wardrobe.</p><div id="picks"></div></section>
+<section class="coast"><small>Our Collection</small><h2>Built for<br>Everyday<br>Movement</h2><p>Versatile pieces that move with<br>your lifestyle.</p><div class="links"><button data-go="New Arrivals">Explore Collection</button></div></section>
+<div class="services">
+<button data-go="Shop"><i data-lucide="shirt"></i><span>Shop Clothing<sub>Women’s and men’s styles</sub></span></button>
+<button data-go="Wishlist"><i data-lucide="heart"></i><span>Your Wishlist<sub>Revisit your saved pieces</sub></span></button>
+<button data-do="bag"><i data-lucide="shopping-bag"></i><span>Shopping Bag<sub>Review colors and sizes</sub></span></button>
+</div>
+<section class="newsletter"><div><h2>Join our newsletter</h2>Sign up for new arrivals and style updates.</div>
+<form id="subscribe"><input type="email" aria-label="Email address" placeholder="Enter your email address" maxlength="254" required><button>Subscribe</button><output aria-live="polite"></output></form></section></div>
+<section id="shop" class="wrap" hidden><div class="row"><h2 id="title">Shop by Category</h2><button class="outline" data-do="filter"><i data-lucide="sliders-horizontal"></i><span id="filter">Filters</span></button>
 <label class="outline"><i data-lucide="arrow-down-up"></i><select id="sort" aria-label="Sort products"><option>Featured</option><option>Newest</option><option>Price: Low to High</option><option>Price: High to Low</option></select></label></div>
 <div id="cats"></div><div id="grid"></div></section></main>
 <div class="wrap" id="details" role="main" hidden></div>
