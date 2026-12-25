@@ -19,6 +19,9 @@ let items=fallback, page='Home', category='All', max=100000, selected, size=''
 let saved=JSON.parse(localStorage.mhtSaved||'[]'), bag=JSON.parse(localStorage.mhtBag||'[]')
 const find=id=>items.find(p=>p.id===id)
 const total=()=>bag.reduce((n,l)=>n+l.qty*find(l.id).price,0)
+const featured=[1,17,3,18,2,4,19,6,20,5,21,7,22]
+const rank=p=>featured.includes(p.id)?featured.indexOf(p.id):featured.length+p.id
+const isNew=p=>p.id>=17||p.id<=4
 const paths={
 Bottoms:'M6 3h12l3 18h-7L12 9l-2 12H3zM6 6h12',
 Dresses:'M9 2v3q3 3 6 0V2m-6 3L8 7l2 3-6 10q8 3 16 0l-6-10 2-3-1-2m-5 8h4',
@@ -30,14 +33,16 @@ function render(){
  localStorage.mhtSaved=JSON.stringify(saved)
  $('#count').textContent=bag.reduce((n,l)=>n+l.qty,0)
  document.querySelectorAll('header button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===page))
- $('#title').textContent=search.value?'Search results':['Wishlist','New Arrivals'].includes(page)?page:'Shop by Category'
+ $('#title').textContent=search.value?'Search results':['Men','Women'].includes(page)?page+'’s Clothing':['Wishlist','New Arrivals'].includes(page)?page:'Shop by Category'
  $('#filter').textContent=max<100000?'Filters (1)':'Filters'
- $('#cats').innerHTML=['All','Tops',...Object.keys(paths)].map(c=>`<button data-cat="${c}" aria-pressed="${c===category}">${paths[c]?`<svg viewBox="0 0 24 24"><path d="${paths[c]}"/></svg>`:icon(c==='All'?'layout-grid':'shirt')}${c}</button>`).join('')
- const list=items.filter(p=>(category==='All'||p.category===category)&&p.price<=max&&(page!=='Wishlist'||saved.includes(p.id))&&(page!=='New Arrivals'||p.id<=4)&&(p.name+' '+p.category).toLowerCase().includes(search.value.trim().toLowerCase()))
+ const collection=items.filter(p=>!['Men','Women'].includes(page)||p.department===page)
+ $('#cats').innerHTML=['All','Tops',...Object.keys(paths)].filter(c=>c==='All'||collection.some(p=>p.category===c)).map(c=>`<button data-cat="${c}" aria-pressed="${c===category}">${paths[c]?`<svg viewBox="0 0 24 24"><path d="${paths[c]}"/></svg>`:icon(c==='All'?'layout-grid':'shirt')}${c}</button>`).join('')
+ const list=collection.filter(p=>(category==='All'||p.category===category)&&p.price<=max&&(page!=='Wishlist'||saved.includes(p.id))&&(page!=='New Arrivals'||isNew(p))&&search.value.trim().toLowerCase().replaceAll("'",'’').split(/\s+/).every(word=>
+   word==='men'||word==='women'?p.department.toLowerCase()===word:(p.name+' '+p.category).toLowerCase().includes(word)))
  const sort=$('#sort').selectedIndex
- if(sort)list.sort((a,b)=>sort===1?a.id-b.id:(a.price-b.price)*(sort===2?1:-1))
+ list.sort((a,b)=>!sort?rank(a)-rank(b):sort===1?Number(isNew(b))-Number(isNew(a))||b.id-a.id:(a.price-b.price)*(sort===2?1:-1))
  $('#grid').innerHTML=list.map(p=>`<article>
- <button class="product" data-id="${p.id}"><div class="photo"><img src="/${p.id}.webp" alt="">${p.id<=2?'<small>New</small>':''}</div>
+ <button class="product" data-id="${p.id}"><div class="photo"><img src="/${p.id}.webp" alt="">${isNew(p)?'<small>New</small>':''}</div>
  <strong>${safe(p.name)}</strong>${money(p.price)}</button>
  <button class="circle" aria-label="Save ${safe(p.name)}" aria-pressed="${saved.includes(p.id)}" data-save="${p.id}">${icon('heart')}</button>
  <button class="plus" aria-label="Choose size for ${safe(p.name)}" data-id="${p.id}">${icon('plus')}</button></article>`).join('')||`<center>${page==='Wishlist'&&!saved.length?'Your wishlist is empty':'No matching products'}<p><button class="cta" data-go="Shop">View all products</button></p></center>`
@@ -60,6 +65,7 @@ function go(name){
  dialog.close()
  page=name
  category='All'
+ $('#cats').scrollLeft=0
  search.value=''
  max=100000
  $('#sort').selectedIndex=0
@@ -132,7 +138,7 @@ async function checkout(e){
 }
 render()
 api('products?select=*&order=id').then(rows=>{
- items=rows
+ items=rows.map(p=>({...p,department:p.department||'Women'}))
  bag=bag.filter(l=>find(l.id))
  render()
 }).catch(()=>console.warn('Using bundled catalog'))
