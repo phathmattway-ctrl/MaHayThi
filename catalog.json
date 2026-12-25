@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "Cable Knit Cardigan",
+    "category": "Knitwear",
+    "price": 48000
+  },
+  {
+    "id": 2,
+    "name": "Wide Leg Jeans",
+    "category": "Bottoms",
+    "price": 42000
+  },
+  {
+    "id": 3,
+    "name": "Butter Midi Dress",
+    "category": "Dresses",
+    "price": 52000
+  },
+  {
+    "id": 4,
+    "name": "Relaxed Linen Shirt",
+    "category": "Tops",
+    "price": 35000
+  },
+  {
+    "id": 5,
+    "name": "Tailored Trousers",
+    "category": "Bottoms",
+    "price": 39000
+  },
+  {
+    "id": 6,
+    "name": "Rose Bow Blouse",
+    "category": "Tops",
+    "price": 32000
+  },
+  {
+    "id": 7,
+    "name": "Cropped Denim Jacket",
+    "category": "Outerwear",
+    "price": 58000
+  },
+  {
+    "id": 8,
+    "name": "Tiered Cotton Skirt",
+    "category": "Skirts",
+    "price": 36000
+  },
+  {
+    "id": 9,
+    "name": "Noir Maxi Dress",
+    "category": "Dresses",
+    "price": 55000
+  },
+  {
+    "id": 10,
+    "name": "Cable Knit Sweater",
+    "category": "Knitwear",
+    "price": 45000
+  },
+  {
+    "id": 11,
+    "name": "Pleated Linen Shorts",
+    "category": "Bottoms",
+    "price": 28000
+  },
+  {
+    "id": 12,
+    "name": "Blue Stripe Shirt",
+    "category": "Tops",
+    "price": 34000
+  },
+  {
+    "id": 13,
+    "name": "Classic Trench Coat",
+    "category": "Outerwear",
+    "price": 85000
+  },
+  {
+    "id": 14,
+    "name": "Mocha Pleated Skirt",
+    "category": "Skirts",
+    "price": 38000
+  },
+  {
+    "id": 15,
+    "name": "Everyday Cotton Tee",
+    "category": "Tops",
+    "price": 19000
+  },
+  {
+    "id": 16,
+    "name": "Lilac Floral Dress",
+    "category": "Dresses",
+    "price": 46000
+  }
+]
