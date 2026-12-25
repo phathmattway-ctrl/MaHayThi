@@ -4,153 +4,285 @@
     "name": "Cable Knit Cardigan",
     "category": "Knitwear",
     "price": 48000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "Ivory",
+      "Blush",
+      "Mist"
+    ],
+    "description": "ကျစ်ဆံမြီးပုံစံ အကွက်ဖော်ထားတဲ့ လည်ပင်း V ပုံ အနွေးထည်ပါ။ ရှေ့ကြယ်သီးတွေကို ဖွင့်ပြီး တီရှပ်ပေါ်က ထပ်ဝတ်နိုင်ပါတယ်။"
   },
   {
     "id": 2,
     "name": "Wide Leg Jeans",
     "category": "Bottoms",
     "price": 42000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "Denim",
+      "Slate",
+      "Sage"
+    ],
+    "description": "ခါးမြင့်ပြီး ခြေထောက်တစ်လျှောက် ပွပွလေးကျတဲ့ ဂျင်းဘောင်းဘီပါ။ အင်္ကျီတိုနဲ့ တွဲဝတ်လို့ လိုက်ဖက်ပါတယ်။"
   },
   {
     "id": 3,
     "name": "Butter Midi Dress",
     "category": "Dresses",
     "price": 52000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "Butter",
+      "Blush",
+      "Mist"
+    ],
+    "description": "ကြိုးပခုံးနဲ့ ရင်ဘတ်မှာ အတွန့်လေးတွေပါတဲ့ ဂါဝန်ပါ။ ခါးအောက်ကနေ ဖြန့်ကျတဲ့ စကတ်ပုံစံလေး ဖြစ်ပါတယ်။"
   },
   {
     "id": 4,
     "name": "Relaxed Linen Shirt",
     "category": "Tops",
     "price": 35000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "Sage",
+      "Sky",
+      "Rose"
+    ],
+    "description": "ရင်ဘတ်အိတ်တစ်လုံးနဲ့ ပခုံးကျ လက်ရှည်ရှပ်ပါ။ လက်ခေါက်ပြီး ဂျင်းဘောင်းဘီနဲ့ တွဲဝတ်လို့ရပါတယ်။"
   },
   {
     "id": 5,
     "name": "Tailored Trousers",
     "category": "Bottoms",
     "price": 39000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "Oat",
+      "Sage",
+      "Slate"
+    ],
+    "description": "ရှေ့ဘက်မှာ အတွန့်ချိုးထားပြီး အောက်ခြေကျယ်တဲ့ ဘောင်းဘီရှည်ပါ။ ရုံးတက်ချိန် ရှပ်အင်္ကျီနဲ့ တွဲဝတ်လို့ သင့်တော်ပါတယ်။"
   },
   {
     "id": 6,
     "name": "Rose Bow Blouse",
     "category": "Tops",
     "price": 32000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "Rose",
+      "Sky",
+      "Sage"
+    ],
+    "description": "လည်ပင်းမှာ ဖဲပြားချည်လို့ရပြီး လက်ဖောင်းလေးတွေနဲ့ ချုပ်ထားတဲ့ ဘလောက်စ်ပါ။"
   },
   {
     "id": 7,
     "name": "Cropped Denim Jacket",
     "category": "Outerwear",
     "price": 58000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "Indigo",
+      "Forest",
+      "Plum"
+    ],
+    "description": "ခါးတိုပုံစံ ဂျင်းဂျာကင်ပါ။ ရင်ဘတ်အိတ်နှစ်လုံးနဲ့ အနားချုပ်ရိုးတွေက ထင်ရှားပါတယ်။"
   },
   {
     "id": 8,
     "name": "Tiered Cotton Skirt",
     "category": "Skirts",
     "price": 36000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "White",
+      "Mist",
+      "Blush"
+    ],
+    "description": "အဆင့်ဆင့် အတွန့်ယူထားတဲ့ စကတ်ရှည်ပါ။ ခါးမှာ မျှော့ကြိုးပါပြီး အောက်ဘက်ကို ဖြန့်ကျပါတယ်။"
   },
   {
     "id": 9,
     "name": "Noir Maxi Dress",
     "category": "Dresses",
     "price": 55000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "Black",
+      "Plum",
+      "Forest"
+    ],
+    "description": "လည်ဝိုင်း လက်ပြတ်ဂါဝန်ရှည်ပါ။ ခါးမှာ အနည်းငယ်သိမ်းထားပြီး အောက်ပိုင်းက ဖြန့်ကျပါတယ်။"
   },
   {
     "id": 10,
     "name": "Cable Knit Sweater",
     "category": "Knitwear",
     "price": 45000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "Ivory",
+      "Mist",
+      "Blush"
+    ],
+    "description": "ကျစ်ဆံမြီးအကွက်နဲ့ လည်ဝိုင်းဆွယ်တာပါ။ လက်ကောက်ဝတ်နဲ့ ခါးအနားမှာ အရစ်လေးတွေ ပါပါတယ်။"
   },
   {
     "id": 11,
     "name": "Pleated Linen Shorts",
     "category": "Bottoms",
     "price": 28000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "Khaki",
+      "Slate",
+      "Sage"
+    ],
+    "description": "ရှေ့ဘက်အတွန့်နဲ့ ခါးပတ်ကွင်းပါတဲ့ ဘောင်းဘီတိုပါ။ ပေါ့ပေါ့ပါးပါး တီရှပ်နဲ့ တွဲဝတ်လို့ရပါတယ်။"
   },
   {
     "id": 12,
     "name": "Blue Stripe Shirt",
     "category": "Tops",
     "price": 34000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "Sky",
+      "Rose",
+      "Sage"
+    ],
+    "description": "ဒေါင်လိုက်အစင်းသေးလေးတွေနဲ့ လက်ရှည်ရှပ်ပါ။ အောက်နားဝိုင်းပြီး ရင်ဘတ်အိတ်တစ်လုံး ပါပါတယ်။"
   },
   {
     "id": 13,
     "name": "Classic Trench Coat",
     "category": "Outerwear",
     "price": 85000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "Camel",
+      "Slate",
+      "Sage"
+    ],
+    "description": "ကော်လာကျယ်ပြီး ကြယ်သီးနှစ်တန်းပါတဲ့ ကုတ်အင်္ကျီရှည်ပါ။ ခါးကြိုးကို ကိုယ်နဲ့အံဝင်အောင် ချည်နိုင်ပါတယ်။"
   },
   {
     "id": 14,
     "name": "Mocha Pleated Skirt",
     "category": "Skirts",
     "price": 38000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "Mocha",
+      "Forest",
+      "Plum"
+    ],
+    "description": "တစ်ထပ်ချင်း အတွန့်ချိုးထားတဲ့ စကတ်ရှည်ပါ။ ခါးပတ်ပြားနဲ့ အောက်ခြေကားတဲ့ ပုံစံဖြစ်ပါတယ်။"
   },
   {
     "id": 15,
     "name": "Everyday Cotton Tee",
     "category": "Tops",
     "price": 19000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "White",
+      "Blush",
+      "Mist"
+    ],
+    "description": "လည်ဝိုင်းနဲ့ လက်တို ရိုးရိုးတီရှပ်ပါ။ တစ်ထည်တည်းဖြစ်ဖြစ် ရှပ်အင်္ကျီအောက်မှာဖြစ်ဖြစ် ဝတ်နိုင်ပါတယ်။"
   },
   {
     "id": 16,
     "name": "Lilac Floral Dress",
     "category": "Dresses",
     "price": 46000,
-    "department": "Women"
+    "department": "Women",
+    "colors": [
+      "Lilac",
+      "Rose",
+      "Sky"
+    ],
+    "description": "ပန်းပွင့်သေးသေးလေးတွေပါတဲ့ လက်ဖောင်းဂါဝန်တိုပါ။ ရင်ဘတ်မှာ ကြိုးချည်လေးနဲ့ အတွန့်ဖော်ထားပါတယ်။"
   },
   {
     "id": 17,
     "name": "Men’s Navy Polo Shirt",
     "category": "Tops",
     "price": 29000,
-    "department": "Men"
+    "department": "Men",
+    "colors": [
+      "Navy",
+      "Forest",
+      "Plum"
+    ],
+    "description": "ကော်လာနဲ့ လက်အနားမှာ အစင်းသေးလေးတွေပါတဲ့ ပိုလိုအင်္ကျီပါ။ လည်ပင်းမှာ ကြယ်သီးနှစ်လုံး ပါပါတယ်။"
   },
   {
     "id": 18,
     "name": "Men’s Sky Oxford Shirt",
     "category": "Tops",
     "price": 38000,
-    "department": "Men"
+    "department": "Men",
+    "colors": [
+      "Sky",
+      "Rose",
+      "Sage"
+    ],
+    "description": "ကော်လာထိပ်မှာ ကြယ်သီးတပ်ထားတဲ့ Oxford လက်ရှည်ရှပ်ပါ။ ရင်ဘတ်အိတ်တစ်လုံးနဲ့ အောက်နားဝိုင်းပုံစံပါ။"
   },
   {
     "id": 19,
     "name": "Men’s Sand Cotton T-Shirt",
     "category": "Tops",
     "price": 21000,
-    "department": "Men"
+    "department": "Men",
+    "colors": [
+      "Sand",
+      "Sage",
+      "Sky"
+    ],
+    "description": "ပခုံးအနည်းငယ်ကျပြီး ကိုယ်ထည်ပွတဲ့ လည်ဝိုင်းတီရှပ်ပါ။ ဂျင်းနဲ့ဖြစ်ဖြစ် ဘောင်းဘီတိုနဲ့ဖြစ်ဖြစ် တွဲဝတ်နိုင်ပါတယ်။"
   },
   {
     "id": 20,
     "name": "Men’s Olive Utility Overshirt",
     "category": "Outerwear",
     "price": 46000,
-    "department": "Men"
+    "department": "Men",
+    "colors": [
+      "Olive",
+      "Navy",
+      "Mocha"
+    ],
+    "description": "အဖုံးပါတဲ့ ရင်ဘတ်အိတ်နှစ်လုံးနဲ့ လက်ရှည်ရှပ်အထပ်ပါ။ တီရှပ်ပေါ်မှာ ကြယ်သီးဖွင့်ပြီး ထပ်ဝတ်လို့ရပါတယ်။"
   },
   {
     "id": 21,
     "name": "Men’s Striped Camp Shirt",
     "category": "Tops",
     "price": 34000,
-    "department": "Men"
+    "department": "Men",
+    "colors": [
+      "Cream",
+      "Mist",
+      "Blush"
+    ],
+    "description": "ဒေါင်လိုက်အစင်းနဲ့ ကော်လာအပွင့် လက်တိုရှပ်ပါ။ အောက်နားဖြောင့်ပြီး အပြင်ထုတ်ဝတ်လို့ လိုက်ဖက်ပါတယ်။"
   },
   {
     "id": 22,
     "name": "Men’s Charcoal Sweatshirt",
     "category": "Tops",
     "price": 39000,
-    "department": "Men"
+    "department": "Men",
+    "colors": [
+      "Charcoal",
+      "Forest",
+      "Plum"
+    ],
+    "description": "လည်ဝိုင်း လက်ရှည်ဆွယ်တာပါ။ လက်ဖျားနဲ့ ခါးအနားကို အရစ်လေးတွေနဲ့ စုထားပါတယ်။"
   }
 ]

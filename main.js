@@ -5,11 +5,11 @@ import '@fontsource/cormorant-garamond/latin-600.css'
 import '@fontsource/cormorant-garamond/latin-500-italic.css'
 import '@fontsource/noto-sans-myanmar/myanmar-400.css'
 import './style.css'
-import {createIcons,Search,Heart,ShoppingBag,ArrowRight,SlidersHorizontal,ArrowDownUp,X,LayoutGrid,Shirt,Plus,Minus,Trash2,Check} from 'lucide'
+import {createIcons,ArrowLeft,Search,Heart,ShoppingBag,ArrowRight,SlidersHorizontal,ArrowDownUp,X,LayoutGrid,Shirt,Plus,Minus,Trash2,Check} from 'lucide'
 import fallback from './catalog.json'
 
 const $=s=>document.querySelector(s)
-const icons=()=>createIcons({icons:{Search,Heart,ShoppingBag,ArrowRight,SlidersHorizontal,ArrowDownUp,X,LayoutGrid,Shirt,Plus,Minus,Trash2,Check}})
+const icons=()=>createIcons({icons:{ArrowLeft,Search,Heart,ShoppingBag,ArrowRight,SlidersHorizontal,ArrowDownUp,X,LayoutGrid,Shirt,Plus,Minus,Trash2,Check}})
 const icon=name=>'<i data-lucide="'+name+'"></i>'
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const money=n=>n.toLocaleString('en-US')+' Ks'
@@ -28,7 +28,82 @@ Dresses:'M9 2v3q3 3 6 0V2m-6 3L8 7l2 3-6 10q8 3 16 0l-6-10 2-3-1-2m-5 8h4',
 Skirts:'M7 4h10l4 15q-9 3-18 0zM7 7h10M11 7 9 20m4-13 2 13',
 Knitwear:'M9 3q3 5 6 0l5 3 2 13-4 1-2-10v11H8V10L6 20l-4-1L4 6zM8 17h8',
 Outerwear:'M9 3h6l5 3 2 13-4 1-2-10v11H8V10L6 20l-4-1L4 6zM9 3l3 7 3-7m-3 7v11'}
+const palette={Ivory:'eadaca',Blush:'ebc2c2',Mist:'bccfe5',Denim:'94abc3',Slate:'798798',Sage:'98a68d',Butter:'eed39e',Sky:'a1bfde',Rose:'cc9692',Oat:'cab69f',Indigo:'293343',Forest:'234739',Plum:'623449',White:'faf9f7',Black:'222125',Khaki:'aba087',Camel:'bf9364',Mocha:'75503f',Lilac:'b99bc5',Navy:'203251',Sand:'cbb59b',Olive:'54573a',Cream:'efe3ce',Charcoal:'424242'}
+const details=$('#details')
+let color=''
+const sameVariant=l=>l.id===selected.id&&l.size===size&&l.color===color
+const preview=(p,c)=>c===p.colors[0]?'none':'url(#tint-'+p.id+'-'+p.colors.indexOf(c)+')'
+
+// Keep highlights and shadows in the preview while mapping the fabric's midtone to the swatch.
+function makeFilters(){
+ const rgb=c=>(palette[c]||'aaaaaa').match(/../g).map(n=>parseInt(n,16)/255)
+ $('#tints').innerHTML=items.map(p=>p.colors.slice(1).map((c,i)=>{
+ const base=Math.min(.83,rgb(p.colors[0]).reduce((a,v)=>a+v/3,0))
+ const channels=rgb(c).map((v,k)=>{
+ const table=Array.from({length:101},(_,j)=>{
+ const x=j/100
+ return (x<base?v*Math.pow(x/base,.8):v+(1-v)*Math.pow(Math.min(1,(x-base)/(.955-base)),1.4)).toFixed(3)
+ })
+ return `<feFunc${'RGB'[k]} type="table" tableValues="${table.join(' ')}"/>`
+ })
+ return `<filter id="tint-${p.id}-${i+1}" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>${channels.join('')}</feComponentTransfer></filter>`
+ }).join('')).join('')
+}
+function updateOptions(){
+ const p=find(selected.id)
+ $('#shade').textContent=color
+ $('#preview').style.filter=preview(p,color)
+ $('#preview').alt=p.name+' · '+color
+ $('#sample').hidden=color===p.colors[0]
+ details.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.color===color))
+ details.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.size===size))
+ const add=$('[data-do=add]')
+ const full=bag.some(l=>sameVariant(l)&&l.qty>=20)
+ add.disabled=!size||full
+ add.textContent=full?'Maximum 20 per selection':size?'Add to Bag':'Select a size'
+}
+function route(){
+ dialog.close()
+ const p=find(Number(location.hash.match(/^#product-(\d+)$/)?.[1]))
+ $('main').hidden=!!p
+ details.hidden=!p
+ selected=p
+ document.title=p?p.name+' — MaHayThi':'MaHayThi — Everyday Clothing'
+ if(!p){
+ details.innerHTML=''
+ window.scrollTo(0,history.state?.scroll||0)
+ return
+ }
+ size=''
+ color=p.colors[0]
+ details.innerHTML=`<button class="back" data-do="back">${icon('arrow-left')} Back to shop</button>
+ <div class="spread"><div class="studio"><img id="preview" src="/${p.id}.webp" alt=""></div>
+ <section class="info"><small>${safe(p.department)} · ${safe(p.category)}</small>
+ <h1>${safe(p.name)}</h1><div class="price">${money(p.price)}</div>
+ <p lang="my">${safe(p.description)}</p>
+ <div>Color <span id="shade"></span></div>
+ <div class="swatches">${p.colors.map(c=>`<button data-color="${safe(c)}" title="${safe(c)}" aria-label="${safe(c)}" style="background:#${palette[c]||'aaaaaa'}"></button>`).join('')}</div>
+ <div id="sample" lang="my">နမူနာအရောင်ဖြစ်၍ အထည်အစစ်နှင့် အနည်းငယ်ကွာနိုင်ပါသည်။</div>
+ Size<div class="sizes">${['XS','S','M','L','XL'].map(s=>'<button data-size="'+s+'">'+s+'</button>').join('')}</div>
+ <div class="buy"><button class="cta" data-do="add"></button><button class="circle" aria-label="Save product" data-save="${p.id}" aria-pressed="${saved.includes(p.id)}">${icon('heart')}</button></div>
+ </section></div>`
+ icons()
+ updateOptions()
+ window.scrollTo(0,0)
+ $('.back').focus({preventScroll:true})
+}
+history.scrollRestoration='manual'
+window.onpopstate=route
+function leaveDetail(){
+ if(!selected)return
+ history.replaceState(null,'',location.pathname+location.search)
+ route()
+}
 function render(){
+ if(selected){
+ details.querySelector('[data-save]').setAttribute('aria-pressed',saved.includes(selected.id))
+ updateOptions()
+ }
  localStorage.mhtBag=JSON.stringify(bag)
  localStorage.mhtSaved=JSON.stringify(saved)
  $('#count').textContent=bag.reduce((n,l)=>n+l.qty,0)
@@ -56,13 +131,14 @@ function show(html){
 }
 function cart(){
  show('<h2>Shopping Bag</h2>'+(!bag.length?'<p>Your bag is empty.</p><button class="cta" data-go="Shop">Shop Now</button>':bag.map((l,i)=>`
- <div class="line"><img src="/${l.id}.webp" alt=""><div>${safe(find(l.id).name)} · ${l.size}<br>${money(find(l.id).price*l.qty)}
+ <div class="line"><img src="/${l.id}.webp" style="filter:${preview(find(l.id),l.color)}" alt=""><div>${safe(find(l.id).name)}<br>${safe(l.color)} · ${l.size}<br>${money(find(l.id).price*l.qty)}
  <div class="qty"><button data-sub="${i}" aria-label="Decrease">${icon('minus')}</button>${l.qty}<button data-inc="${i}" aria-label="Increase" ${l.qty>=20?'disabled':''}>${icon('plus')}</button></div></div>
  <button data-remove="${i}" aria-label="Remove">${icon('trash-2')}</button></div>`).join('')+`<h3>Total · ${money(total())}</h3><button class="cta" data-do="checkout">Checkout</button>`))
 }
 function go(name){
  if(name==='About')return show('<h2>MaHayThi</h2><p>Everyday clothing in soft colors and relaxed silhouettes, from linen shirts to easy dresses.</p><p>နမူနာဆိုင်ဖြစ်ပါသည်။ စမ်းသပ်အော်ဒါများအတွက် ငွေပေးချေရန် မလိုပါ။</p><button class="cta" data-go="Shop">Shop Now</button>')
  dialog.close()
+ leaveDetail()
  page=name
  category='All'
  $('#cats').scrollLeft=0
@@ -73,7 +149,7 @@ function go(name){
  if(name==='Home')window.scrollTo(0,0)
  else $('#shop').scrollIntoView()
 }
-search.oninput=()=>{category='All';page='Shop';max=100000;render();$('#shop').scrollIntoView()}
+search.oninput=()=>{leaveDetail();category='All';page='Shop';max=100000;render();$('#shop').scrollIntoView()}
 $('#sort').onchange=render
 document.onclick=e=>{
  if(e.target===dialog)dialog.close()
@@ -84,20 +160,17 @@ document.onclick=e=>{
  if(d.cat){category=d.cat;render()}
  if(d.save){const id=+d.save;saved=saved.includes(id)?saved.filter(v=>v!==id):[...saved,id];render()}
  if(d.id){
- selected=find(+d.id);size=''
- show(`<img class="detail" src="/${selected.id}.webp" alt=""><h2>${safe(selected.name)}</h2>${money(selected.price)}<p>Select size</p><div class="sizes">${['XS','S','M','L','XL'].map(s=>'<button data-size="'+s+'">'+s+'</button>').join('')}</div><button class="cta" data-do="add" disabled>Add to Bag ${icon('shopping-bag')}</button>`)
+ history.replaceState({scroll:window.scrollY},'')
+ history.pushState({fromShop:true},'','#product-'+d.id)
+ route()
  }
- if(d.size){
- size=d.size
- document.querySelectorAll('[data-size]').forEach(el=>el.setAttribute('aria-pressed',el===b))
- const add=$('[data-do=add]')
- add.disabled=bag.some(l=>l.id===selected.id&&l.size===size&&l.qty>=20)
- add.textContent=add.disabled?'Maximum 20 per size':'Add to Bag'
- }
+ if(d.do==='back')return history.state?.fromShop?history.back():go('Shop')
+ if(d.color){color=d.color;updateOptions()}
+ if(d.size){size=d.size;updateOptions()}
  if(d.do==='add'){
- const line=bag.find(l=>l.id===selected.id&&l.size===size)
+ const line=bag.find(sameVariant)
  if(line)line.qty++
- else if(bag.length<40)bag.push({id:selected.id,size,qty:1})
+ else if(bag.length<40)bag.push({id:selected.id,size,color,qty:1})
  else return show('Your bag holds up to 40 different selections.')
  render();cart()
  }
@@ -136,10 +209,21 @@ async function checkout(e){
  form.querySelector('button').disabled=false
  }
 }
+bag=bag.filter(l=>find(l.id)).map(l=>({...l,color:l.color||find(l.id).colors[0]}))
+makeFilters()
 render()
+route()
 api('products?select=*&order=id').then(rows=>{
- items=rows.map(p=>({...p,department:p.department||'Women'}))
+ items=rows.map(p=>({colors:['Original'],...fallback.find(f=>f.id===p.id),...p}))
+ makeFilters()
  bag=bag.filter(l=>find(l.id))
+ if(selected){
+ const current=find(selected.id)
+ if(JSON.stringify(current)!==JSON.stringify(selected)){
+ const prevColor=color,prevSize=size,scroll=window.scrollY
+ route()
+ if(current){color=current.colors.includes(prevColor)?prevColor:current.colors[0];size=prevSize;updateOptions();window.scrollTo(0,scroll)}
+ }
+ }
  render()
 }).catch(()=>console.warn('Using bundled catalog'))
-
