@@ -14,7 +14,7 @@ const icon=name=>'<i data-lucide="'+name+'"></i>'
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const money=n=>n.toLocaleString('en-US')+' Ks'
 const dialog=$('dialog')
-const search=$('input[type=search]')
+const search=$('input')
 let items=fallback, page='Home', category='All', max=100000, selected, size=''
 let saved=JSON.parse(localStorage.mhtSaved||'[]'), bag=JSON.parse(localStorage.mhtBag||'[]')
 const find=id=>items.find(p=>p.id===id)
@@ -106,16 +106,7 @@ function render(){
  }
  localStorage.mhtBag=JSON.stringify(bag)
  localStorage.mhtSaved=JSON.stringify(saved)
- $('#landing').hidden=page!=='Home'
- $('#shop').hidden=page==='Home'
- $('#picks').innerHTML=page!=='Home'?'':[17,3,18,4].map((id,i)=>{
- const p=find(id)
- if(!p)return ''
- return `<div class="pick"><button data-id="${id}"><img src="/edit${i+4}.webp" alt=""><strong>${safe(p.name)}</strong>${money(p.price)}
- <span>${p.colors.map(c=>`<i style="background:#${palette[c]||'aaa'}"></i>`).join('')}</span></button>
- <button class="circle" aria-label="Save ${safe(p.name)}" aria-pressed="${saved.includes(id)}" data-save="${id}">${icon('heart')}</button></div>`
- }).join('')
- $('#count').textContent=bag.reduce((n,l)=>n+l.qty,0)||''
+ $('#count').textContent=bag.reduce((n,l)=>n+l.qty,0)
  document.querySelectorAll('header button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===page))
  $('#title').textContent=search.value?'Search results':['Men','Women'].includes(page)?page+'’s Clothing':['Wishlist','New Arrivals'].includes(page)?page:'Shop by Category'
  $('#filter').textContent=max<100000?'Filters (1)':'Filters'
@@ -151,7 +142,6 @@ function go(name){
  page=name
  category='All'
  $('#cats').scrollLeft=0
- search.parentElement.hidden=true
  search.value=''
  max=100000
  $('#sort').selectedIndex=0
@@ -166,14 +156,6 @@ document.onclick=e=>{
  const b=e.target.closest('button')
  if(!b)return
  const d=b.dataset
- if(d.do==='search'){
- search.parentElement.hidden=!search.parentElement.hidden
- if(!search.parentElement.hidden)search.focus()
- return
- }
- if(!search.parentElement.contains(e.target))search.parentElement.hidden=true
- if(d.do==='looks')return $('#looks').scrollIntoView()
- if(d.tile){go('Shop');category=d.tile;render();return}
  if(d.go)return go(d.go)
  if(d.cat){category=d.cat;render()}
  if(d.save){const id=+d.save;saved=saved.includes(id)?saved.filter(v=>v!==id):[...saved,id];render()}
@@ -207,25 +189,13 @@ document.onclick=e=>{
  if(d.do==='checkout'){
  show(`<h2>Checkout</h2><p>စမ်းသပ်အော်ဒါသာ ဖြစ်ပါတယ်။ နမူနာအချက်အလက်များသာ ထည့်ပါ။</p>
  <form><label>Name<input required name="buyer" maxlength="80"></label><label>Phone<input type="tel" required name="contact" pattern="[+]?[0-9]{7,15}"></label><label>Delivery address<textarea required minlength="5" maxlength="300" name="delivery"></textarea></label><p role="alert"></p><button class="cta">Place demo order · ${money(total())}</button></form>`)
- $('dialog form').onsubmit=checkout
+ $('form').onsubmit=checkout
  }
 }
 async function api(path,data){
  const res=await fetch('https://pvnjnmuvwlcqiloysjte.supabase.co/rest/v1/'+path,{headers:{apikey:'sb_publishable_Cmr6Mg8vtv6l0UaPbpL06g_2OErzpqH','Content-Type':'application/json'},method:data?'POST':'GET',body:JSON.stringify(data)})
  if(!res.ok)throw Error(res.status)
  return res.json()
-}
-search.onkeydown=e=>{if(e.key==='Escape'||e.key==='Enter')search.parentElement.hidden=true}
-$('#subscribe').onsubmit=async e=>{
- e.preventDefault()
- const form=e.currentTarget,button=form.querySelector('button'),out=form.querySelector('output')
- button.disabled=true
- try{
- await api('rpc/join_newsletter',{address:form.querySelector('input').value.trim()})
- form.reset()
- out.textContent='Thanks for signing up!'
- }catch{out.textContent='Could not sign up. Please try again.'}
- finally{button.disabled=false}
 }
 async function checkout(e){
  e.preventDefault()

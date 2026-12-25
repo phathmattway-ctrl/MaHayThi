@@ -23,9 +23,9 @@ nav button.on:after{content:'';position:absolute;bottom:1px;left:10%;right:10%;h
 .actions label svg{width:19px;height:19px}
 .actions button{position:relative}
 #count{position:absolute;right:-9px;top:-8px;font-size:11px;line-height:18px;width:18px;border-radius:100%;background:var(--green);color:white}
-
+.hero{margin:26px 0 36px;background:#dce2ce url(/hero.webp) center/cover;border-radius:22px;height:clamp(332px,29vw,435px);display:flex;flex-direction:column;justify-content:center;align-items:start;padding-left:6%;color:#243f30}
 small{text-transform:uppercase;font-weight:600;letter-spacing:2.4px;font-size:12px;display:flex;align-items:center;gap:13px}
-
+.hero small:before{content:'';background:currentColor;width:38px;height:1px}
 h1{font:600 clamp(68px,6.25vw,94px)/.88 var(--serif);letter-spacing:-.045em;margin:18px 0 29px}
 em{font-weight:500}
 .cta,#cats [aria-pressed=true],.sizes [aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
@@ -69,17 +69,17 @@ dialog .cta,dialog input,textarea{width:100%}
 form label{display:block;margin-bottom:16px}
 form input,textarea{border:1px solid var(--line);border-radius:8px;padding:8px}
 @media(max-width:1050px){
-.wrap{width:93%}.actions{gap:16px}.brand{font-size:30px}#cats button{padding:0 15px}#grid{gap:25px 14px}.product strong{font-size:15px}
+.wrap{width:93%}.actions{gap:16px}.brand{font-size:30px}#cats button{padding:0 15px}#grid{gap:25px 14px}.hero{background-position:38% center}.product strong{font-size:15px}
 }
 @media(max-width:900px){
-.bar{height:auto;flex-wrap:wrap;padding:16px 0 8px;gap:6px}nav{order:3;width:100%;justify-content:center;gap:8vw;font-size:14px}:root{scroll-padding-top:130px}#grid{grid-template-columns:repeat(3,1fr)}h2{font-size:32px}
+.bar{height:auto;flex-wrap:wrap;padding:16px 0 8px;gap:6px}nav{order:3;width:100%;justify-content:center;gap:8vw;font-size:14px}:root{scroll-padding-top:130px}#grid{grid-template-columns:repeat(3,1fr)}.hero{margin:16px 0 26px;background-position:33% center}h2{font-size:32px}
 }
 @media(max-width:660px){
-.wrap{width:92%}.brand{font-size:28px;gap:1px}.brand img{width:25px}.actions label{padding:7px;gap:4px}.actions input{width:60px;font-size:12px}.actions{gap:13px}.actions svg{width:19px}.actions input::placeholder{color:transparent}
+.wrap{width:92%}.brand{font-size:28px;gap:1px}.brand img{width:25px}.actions label{padding:7px;gap:4px}.actions input{width:60px;font-size:12px}.actions{gap:13px}.actions svg{width:19px}.actions input::placeholder{color:transparent}.actions label:after{content:'Search';margin-left:-62px;width:58px;font-size:12px;pointer-events:none}.actions label:focus-within:after,.actions label:has(input:not(:placeholder-shown)):after{display:none}
 nav{gap:0;justify-content:space-between;font-size:13px}
-
+.hero{height:265px;border-radius:15px;background-position:36% center;background-image:linear-gradient(90deg,#dce3cdbb,transparent 72%),url(/hero.webp)}
 h1{font-size:clamp(42px,12vw,60px);margin:16px 0 23px}
-small{font-size:9px;letter-spacing:1.5px;gap:6px}.cta{font-size:14px;padding:11px 20px;gap:12px}
+small{font-size:9px;letter-spacing:1.5px;gap:6px}.hero small:before{width:19px}.cta{font-size:14px;padding:11px 20px;gap:12px}
 h2{font-size:28px}.outline{position:relative;width:36px;height:36px;padding:0;justify-content:center}.outline span{display:none}select{position:absolute;inset:0;width:100%;opacity:0}
 #cats{margin:14px 0 17px;gap:7px}#cats button{font-size:13px;height:37px;gap:7px;padding:0 13px}
 #grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}.photo{border-radius:12px;aspect-ratio:1/1.24}.circle,.photo small{top:7px;right:7px;width:29px;height:29px}.circle svg{width:16px}.photo small{left:7px;font-size:8px;width:40px;height:20px}.product strong{font-size:14px;margin:10px 0 6px}.plus{bottom:-4px;width:26px;height:26px}.product{font-size:13px}
@@ -115,111 +115,3 @@ h2{font-size:28px}.outline{position:relative;width:36px;height:36px;padding:0;ju
 .info p{margin:12px 0 18px;padding-bottom:16px;font-size:14px}
 .price{font-size:19px}.buy{position:sticky;bottom:0;padding:10px 0;background:#fffefa}
 }
-:root{--green:#121212;--serif:'DM Sans','Noto Sans Myanmar',sans-serif;color:#101010;background:white}
-header{background:#f7f3ee;border:0}
-.bar{height:clamp(68px,6.2vw,94px);width:89.5%;max-width:none}
-.brand{font:800 clamp(20px,2.3vw,38px) Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#080808}
-nav{gap:3vw}
-nav button{font-size:clamp(14px,1.08vw,19px);font-weight:600}
-nav button.on:after{display:none}
-.actions{position:relative;gap:1.85vw}
-.actions label{position:absolute;top:calc(100% + 18px);right:0;border-radius:6px;background:white;padding:16px;box-shadow:0 5px 20px #0002}
-.actions input{width:min(70vw,320px);font-size:16px}
-.actions input::placeholder{color:#777}
-#count{background:#111}
-#count:empty{display:none}
-button:hover,a:hover{color:#755d48}
-.campaign,.coast{display:flex;flex-direction:column;justify-content:center;align-items:start;padding-left:5.3vw;color:#060606}
-.campaign{height:57vw;background:linear-gradient(90deg,#f7f3eee6 0%,#f7f3eed9 30%,#f7f3eeaa 39%,transparent 51%),url(/hero.webp) right top/94% auto no-repeat,#f7f3ee;padding-bottom:4vw;background-size:100% 100%,100% auto}
-.campaign h1,.coast h2{font:800 5.06vw/1.04 Arial,sans-serif;letter-spacing:-.047em;text-transform:uppercase;margin:2.6vw 0 1.9vw -.18vw;-webkit-text-stroke:.075vw}
-#landing small{font-size:clamp(11px,1.15vw,20px);letter-spacing:.18em;font-weight:600}
-.campaign p,.coast p{font-size:1.78vw;line-height:1.3;margin:0 0 3.4vw;letter-spacing:-.025em}
-.links{display:flex;gap:1.9vw}
-.links button{border:1px solid #111;border-radius:3px;padding:1.25vw 2vw;font-size:clamp(12px,1.24vw,21px);font-weight:600;gap:1vw}
-.links svg{width:1.55vw;height:1.55vw}
-.links .solid,.links button:hover,#subscribe button{background:#090909;color:white}
-.links .solid:hover,#subscribe button:hover{background:#333}
-.tiles,#picks{display:grid;grid-template-columns:repeat(4,1fr);gap:1.45vw;margin:2vw 1.35vw}
-.tiles button{aspect-ratio:1.15;background-size:cover;background-position:center;color:white;font-size:2vw;letter-spacing:-.03em;justify-content:space-between;align-items:end;padding:2vw;border-radius:1.45vw;transition:filter .2s}
-.tiles svg{width:2vw;height:2.5vw}
-.tiles button:hover{filter:brightness(1.12)}
-#looks{text-align:center;margin:4.6vw 0 4vw}
-#looks small{justify-content:center;letter-spacing:.43em}
-#looks h2{font-size:3.65vw;letter-spacing:-.055em;margin:1vw 0;font-weight:700}
-#looks p{font-size:1.56vw;color:#474747;margin:0 0 4vw}
-.pick{position:relative}
-.pick>button:first-child{display:block;text-align:left;width:100%;font-size:1.28vw;font-weight:400}
-.pick img{width:100%;display:block;border-radius:1.4vw;aspect-ratio:.87;object-fit:cover;object-position:top}
-.pick strong,.pick span{display:block;margin:.8vw 0 .3vw;font-size:1.39vw}
-.pick span{display:flex;gap:.6vw}
-.pick i{width:1.65vw;aspect-ratio:1;border-radius:100%;border:1px solid #0001}
-.pick .circle{background:transparent;right:.6vw;top:.6vw}
-.pick .circle svg{width:1.7vw;height:1.7vw}
-.coast{background:linear-gradient(90deg,#faf7f3e6,transparent 76%),url(/coast.webp) right center/cover;height:33vw}
-.coast h2{font-size:4.3vw;margin:1.5vw 0 .8vw}
-.coast p{font-size:1.5vw;margin-bottom:1.8vw}
-.coast .links button{padding:.8vw 2vw}
-.services{display:flex;padding:2vw 0}
-.services button{width:33.33%;font-size:1.5vw;text-align:left;gap:1.7vw;font-weight:600}
-.services button+button{border-left:1px solid #ccc}
-.services svg{width:3vw;height:3vw}
-.services sub{display:block;font-size:1.2vw;font-weight:400;margin-top:3px}
-.newsletter{background:#f5f2ee;margin:0 1.5vw;border-radius:15px;padding:2vw 4vw;display:flex;align-items:center;justify-content:space-between;font-size:1.25vw}
-.newsletter h2{font-size:1.9vw;text-transform:uppercase;letter-spacing:-.04em;margin-bottom:4px}
-#subscribe{display:flex;width:45%;position:relative}
-#subscribe input{margin:0;background:white;flex:1;padding:1vw 1.4vw;border:1px solid #888;border-radius:4px 0 0 4px}
-#subscribe button{padding:0 3vw;border-radius:0 4px 4px 0}
-#subscribe output{position:absolute;top:102%;font-size:12px}
-#shop{padding-top:34px;min-height:85vh}
-.product,.product strong,.info small{color:#171717}
-.info h1{font-size:clamp(32px,3.35vw,56px)}
-footer{margin-top:30px}
-@media(max-width:950px){
-.bar{height:auto;min-height:64px;width:93%;padding:10px 0}
-nav{order:0;width:auto;gap:2.1vw}
-.actions{gap:15px}
-nav button{font-size:13px}
-:root{scroll-padding-top:68px}
-.pick .circle{top:4px;right:4px}
-.pick .circle svg{width:18px;height:18px}
-.pick strong,.pick>button:first-child{font-size:13px}
-.services button,.newsletter{font-size:13px}
-.services sub{font-size:11px}
-}
-@media(max-width:740px){
-nav{order:3;width:100%;justify-content:space-between;gap:2px}
-.bar{gap:5px;padding:12px 0 4px}
-nav button{font-size:clamp(11px,3vw,14px)}
-.actions label{top:65px}
-:root{scroll-padding-top:92px}
-.campaign{height:121vw;justify-content:end;padding:0 5vw 6vw;background:linear-gradient(0deg,#f6efe7 0%,#f6efe7 36%,#f6efe7da 45%,transparent 64%),url(/hero.webp) 81% top/145% auto no-repeat,#f6efe7}
-.campaign h1{font-size:8.15vw;line-height:.99;margin:2vw 0}
-.campaign p{font-size:3.6vw;margin:0 0 4vw}
-.campaign small,.campaign h1{text-shadow:0 0 14px #f7eee2}
-.links{gap:3vw}
-.links button{font-size:3.1vw;padding:3vw 4vw}
-.links svg{width:4vw;height:4vw}
-.tiles,#picks{grid-template-columns:1fr 1fr;margin:3vw;gap:3vw}
-.tiles button{font-size:4.5vw;padding:4vw;border-radius:3vw}
-.tiles svg{width:5vw;height:5.5vw}
-#looks{margin:9vw 0}
-#looks h2{font-size:7vw;margin:2vw 0}
-#looks p{font-size:3.4vw;margin:0 auto 6vw;width:80%}
-.pick img{border-radius:3vw}
-.pick strong{margin:8px 0 3px;font-size:14px}
-.pick span{gap:6px;margin-top:7px}
-.pick i{width:15px}
-.coast{height:65vw;background-position:76% center}
-.coast h2{font-size:6.4vw;margin:3vw 0}
-.coast p{font-size:3.4vw;margin-bottom:4vw}
-.coast .links button{padding:2vw 3vw}
-.services{padding:6vw 0}
-.services button{flex-direction:column;font-size:12px}
-.services sub{display:none}
-.services svg{width:24px;height:24px}
-.newsletter{display:block;margin:0 3vw;padding:6vw 5vw 8vw}
-.newsletter h2{font-size:20px}
-#subscribe{width:100%;margin-top:14px}
-#subscribe input{padding:12px}
-}
-

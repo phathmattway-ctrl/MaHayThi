@@ -29,7 +29,6 @@ try{
  await p.click('[data-go=Women]')
  await p.click('[data-cat=Tops]')
  assert.equal(await p.locator('article').count(),4)
- await p.click('[data-do=search]')
  await p.fill('input[type=search]','jeans')
  assert.equal(await p.locator('article').count(),1)
  await p.click('[data-save="2"]')
